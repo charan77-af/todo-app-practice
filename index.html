@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimalist To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background-decorations">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+  </div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="app-title">My Tasks</h1>
+        <p class="app-subtitle" id="current-date">Stay organized and get things done</p>
+      </div>
+      <div class="task-badge" id="task-badge">0 tasks</div>
+    </header>
+
+    <!-- Task Input Form -->
+    <form id="todo-form" class="todo-form">
+      <div class="input-wrapper">
+        <input
+          type="text"
+          id="todo-input"
+          class="todo-input"
+          placeholder="What needs to be done?"
+          autocomplete="off"
+          maxlength="150"
+          required
+        />
+        <button type="submit" class="btn-add" id="add-button" aria-label="Add task">
+          <svg class="plus-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Add</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Filter & Actions Bar -->
+    <div class="controls-bar">
+      <div class="filter-group" role="tablist" aria-label="Task filters">
+        <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+        <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+      </div>
+      <button type="button" id="clear-completed-btn" class="btn-clear-completed" style="display: none;">
+        Clear Completed
+      </button>
+    </div>
+
+    <!-- Tasks List Container -->
+    <section class="tasks-section" aria-live="polite">
+      <ul id="todo-list" class="todo-list">
+        <!-- Dynamic task items injected via JavaScript -->
+      </ul>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+        </div>
+        <h3 class="empty-title">All caught up!</h3>
+        <p class="empty-description">Add a task above to start organizing your day.</p>
+      </div>
+    </section>
+
+    <!-- Footer Stats -->
+    <footer class="app-footer">
+      <span id="items-left-count">0 items left</span>
+      <span class="persistence-hint">💾 Auto-saved locally</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
